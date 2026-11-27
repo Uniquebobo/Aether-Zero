@@ -1,9 +1,9 @@
 local BASE = "https://raw.githubusercontent.com/MeneSkidButBetterThanYou/AetherZero/refs/heads/main/"
 
 local GAMES = {
-    { file = "VBL.lua", has = { "ReplicatedFirst/Controllers/GameController", "ReplicatedStorage/Tools/TiltJoint" } },
-    { file = "VD.lua", has = { "ReplicatedStorage/Remotes/Carry/CarrySurvivorEvent", "ReplicatedStorage/Remotes/Generator/RepairEvent" } },
-    { file = "BladeBall.lua", has = { "ReplicatedStorage/Shared/UseBall2", "ReplicatedStorage/Remotes/ParrySuccess" } },
+    { file = "VBL.lua", ids = { 6931042565 }, has = { "ReplicatedFirst/Controllers/GameController", "ReplicatedStorage/Tools/TiltJoint" } },
+    { file = "VD.lua", ids = { 6739698191 }, has = { "ReplicatedStorage/Killers" } },
+    { file = "BladeBall.lua", ids = { 4777817887 }, has = { "ReplicatedStorage/Shared/UseBall2", "ReplicatedStorage/Remotes/ParrySuccess" } },
 }
 
 local function exists(path)
@@ -23,6 +23,11 @@ local function exists(path)
 end
 
 local function detect()
+    for _, entry in ipairs(GAMES) do
+        if table.find(entry.ids, game.GameId) then
+            return entry
+        end
+    end
     for _, entry in ipairs(GAMES) do
         local all = true
         for _, path in ipairs(entry.has) do
@@ -87,9 +92,9 @@ if not game:IsLoaded() then
 end
 
 local entry = detect()
-local deadline = os.clock() + 15
+local deadline = os.clock() + 8
 while not entry and os.clock() < deadline do
-    task.wait(0.25)
+    task.wait(0.1)
     entry = detect()
 end
 if not entry then
